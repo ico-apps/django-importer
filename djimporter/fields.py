@@ -95,13 +95,15 @@ class IntegerField(Field):
     field_name = "Integer"
 
     def to_python(self, value):
-        if hasattr(self, "null") and not value:
-            return None
+        if not value:
+            if self.null:
+                return None
+            self.fail('required')
+
         try:
-            data = int(value)
+            return int(value)
         except (TypeError, ValueError):
             self.fail('invalid')
-        return data
 
 
 class TimeField(Field):
@@ -118,18 +120,21 @@ class BooleanField(Field):
     field_name = "Boolean"
 
     def default_is_true_method(self, value):
-        if hasattr(self, "null") and not value:
-            return None
         return value.lower() == "true"
 
     def __init__(self, *args, **kwargs):
-        if 'is_true' in kwargs:
-            self.is_true_method = kwargs.pop('is_true')
-        else:
-            self.is_true_method = self.default_is_true_method
+        self.is_true_method = kwargs.pop(
+            'is_true',
+            self.default_is_true_method
+        )
         super(BooleanField, self).__init__(*args, **kwargs)
 
     def to_python(self, value):
+        if not value:
+            if self.null:
+                return None
+            self.fail('required')
+
         return self.is_true_method(value)
 
 
