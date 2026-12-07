@@ -133,7 +133,7 @@ $(function () {
                 show_error_popover($(select_item), 'This field is required.');
                 no_error = false;
             } else {
-                if (chosen_header_fields.includes(header)) {
+                if (chosen_header_fields.includes(header) && header != "") {
                     show_error_popover($(select_item), 'This header is repeated.');
                     no_error = false;
                 } else {
@@ -143,6 +143,7 @@ $(function () {
         });
 
         // Get the default values dict
+        default_values = {}
         $.each($("#headers_mapping .default_input:visible"), function(_, default_input){
             let name = $(default_input).attr("name").replace("default_", "");
             let value = $(default_input).val();
