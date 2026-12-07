@@ -25,7 +25,7 @@ setup(
     license='BSD-3-Clause',
     packages=find_packages(),
     include_package_data=True,
-    install_requires=["django>=2.2,<4.1", "django4-background-tasks>=1.2.9", "python-magic>=0.4.27"],
+    install_requires=["django>=2.2", "django-background-tasks>=1.2.8", "python-magic>=0.4.27"],
     zip_safe=False,
     classifiers=[
         'Development Status :: 4 - Beta',
@@ -34,7 +34,6 @@ setup(
         'Framework :: Django :: 2.2',
         'Framework :: Django :: 3.2',
         'Framework :: Django :: 4',
-        'License :: OSI Approved :: BSD License',
         'Operating System :: OS Independent',
         'Programming Language :: Python',
         'Programming Language :: Python :: 3',
