@@ -120,21 +120,24 @@ class BooleanField(Field):
     field_name = "Boolean"
 
     def default_is_true_method(self, value):
-        return value.lower() == "true"
-
-    def __init__(self, *args, **kwargs):
-        self.is_true_method = kwargs.pop(
-            'is_true',
-            self.default_is_true_method
-        )
-        super(BooleanField, self).__init__(*args, **kwargs)
-
-    def to_python(self, value):
+        if hasattr(self, "null") and not value:
+            return None
         if not value:
             if self.null:
                 return None
             self.fail('required')
 
+        return value.lower() == "true"
+
+    def __init__(self, *args, **kwargs):
+        if 'is_true' in kwargs:
+            self.is_true_method = kwargs.pop('is_true')
+        else:
+            self.is_true_method = self.default_is_true_method
+
+        super(BooleanField, self).__init__(*args, **kwargs)
+
+    def to_python(self, value):
         return self.is_true_method(value)
 
 
