@@ -1,2 +1,2 @@
-django>=2.2.24,<5.0
+django~=5.2.0
 python-magic

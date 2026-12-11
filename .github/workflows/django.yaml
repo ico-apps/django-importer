@@ -13,7 +13,7 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        python-version: ['3.10.20', '3.12.13']
+        python-version: ['3.12.16']
 
     steps:
     - uses: actions/checkout@v2

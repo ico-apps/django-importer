@@ -201,7 +201,6 @@ class CsvModel(ErrorMixin, metaclass=CsvModelMetaclass):
 
     def is_valid(self, log=None):
 
-        print(log)
         processed_rows = 0
         total_lines = 0
 
@@ -232,7 +231,6 @@ class CsvModel(ErrorMixin, metaclass=CsvModelMetaclass):
             if log is not None and row % block_lines == 0:
                 log.progress = progress
                 log.num_rows = row
-                print('Saving')
                 log.save()
 
         self.validate_in_file()
@@ -240,7 +238,7 @@ class CsvModel(ErrorMixin, metaclass=CsvModelMetaclass):
             if self.has_save and not self.warning_mode:
                 # delete related objects created if there are errors
                 # while processing post_save operations
-                ids = [o.object.id for o in self.list_objs]
+                ids = [o.object.id for o in self.list_objs if o.object is not None]
                 self.dbModel.objects.filter(id__in=ids).delete()
             return False
 
@@ -287,6 +285,11 @@ class CsvModel(ErrorMixin, metaclass=CsvModelMetaclass):
                     row.post_save()
                     if row.errors:
                         self.errors.extend(row.errors)
+
+                # if errors on post_save delete all
+                if self.errors:
+                    ids = [o.object.id for o in self.list_objs if o.object is not None]
+                    self.dbModel.objects.filter(id__in=ids).delete()
 
         except DatabaseError as e:
             self.add_error(1, "Error Database", {"Error Database": e.args})
